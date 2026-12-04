@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Rust API",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/target/debug/my-rust-todo",
+      "args": [],
+      "cwd": "${workspaceFolder}/backend",
+      "env": {
+        "DATABASE_URL": "postgres://postgres:postgres@db:5432/todos",
+        "REDIS_URL": "redis://redis:6379"
+      },
+      "preLaunchTask": "cargo build (backend)"
+    }
+  ]
+}

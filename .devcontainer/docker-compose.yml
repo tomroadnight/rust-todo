@@ -1,0 +1,64 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/backend/dev.Dockerfile
+    working_dir: /workspace/backend
+    command: ["sleep", "infinity"]
+    env_file:
+      - ../.env
+    volumes:
+      - ..:/workspace:cached
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - DATABASE_URL=postgres://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/todos
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    volumes:
+      - ../frontend:/app:cached
+      - frontend-node-modules:/app/node_modules
+    command: ["sh", "-c", "pnpm install --no-frozen-lockfile || (pnpm approve-builds --all && pnpm install --no-frozen-lockfile) && pnpm exec vite --host 0.0.0.0 --port 5173"]
+    ports:
+      - "127.0.0.1:5173:5173"
+    environment:
+      - VITE_API_PROXY=
+    depends_on:
+      - app
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: todos
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d todos"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7.4
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis-data:/data
+
+volumes:
+  db-data:
+  redis-data:
+  frontend-node-modules:

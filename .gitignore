@@ -1,0 +1,33 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+secrets/
+
+# Rust build output
+backend/target/
+**/target/
+
+# Node and frontend dependencies/build output
+node_modules/
+frontend/node_modules/
+.pnpm-store/
+dist/
+frontend/dist/
+coverage/
+
+# Logs and runtime data
+*.log
+*.pid
+*.pid.lock
+
+# Docker and local database artifacts
+postgres-data/
+redis-data/
+
+# Editors and OS files
+.DS_Store
+Thumbs.db
+!.vscode/settings.json
+*.swp
+*.swo

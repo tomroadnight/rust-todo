@@ -1,0 +1,26 @@
+[package]
+name = "my-rust-todo"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "my-rust-todo"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.8.4", features = ["json", "macros"] }
+tokio = { version = "1.47.1", features = ["rt-multi-thread", "macros"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.144"
+sqlx = { version = "0.8.5", features = ["runtime-tokio-rustls", "postgres", "macros", "chrono", "migrate"] }
+redis = { version = "0.32.3", features = ["tokio-comp"] }
+tower-http = { version = "0.6.6", features = ["cors", "set-header"] }
+tracing = "0.1.41"
+tracing-subscriber = "0.3.5"
+argon2 = "0.5.3"
+jsonwebtoken = "9.0.0"
+chrono = { version = "0.4.41", features = ["serde"] }
+anyhow = "1.0.98"
+reqwest = { version = "0.12.15", features = ["json", "__tls"] }
+dotenv = "0.15.0"
+async-trait = "0.1.88"
